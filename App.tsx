@@ -1,20 +1,55 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
+import {SafeAreaView, SafeAreaProvider} from 'react-native-safe-area-context';
+import { StyleSheet, Text, View, FlatList } from 'react-native';
+import Item from './components/Item'
+
+type itemData = {
+  id: number,
+  title: string
+}
+
+const DATA : itemData[] = [
+  {
+    id: 1,
+    title: "Viandes"
+  },
+  {
+    id: 2,
+    title: "Poissons"
+  },
+  {
+    id: 3,
+    title: "Légumes"
+  },
+  {
+    id: 4,
+    title: "Divers"
+  }
+]
 
 export default function App() {
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.container}>
+            <FlatList
+                data={DATA}
+                renderItem={({item}) =>
+                    <Item title={item.title} />}
+                keyExtractor={item => item.id.toString()}
+                numColumns={2}
+            />
+            <StatusBar style="auto" />
+        </SafeAreaView>
+      </SafeAreaProvider>
+
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#05F2F2',
   },
 });
